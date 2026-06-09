@@ -1,0 +1,198 @@
+:root {
+  --bg-top: #6d6cc8;
+  --bg-bottom: #5f55bb;
+  --panel: #ececf1;
+  --text-main: #2f3038;
+  --muted: #767887;
+  --ring-base: #dcdde2;
+  --ring-fill: #6a76de;
+  --card: #dfe0eb;
+  --progress: 72;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif;
+  color: var(--text-main);
+  background: linear-gradient(160deg, var(--bg-top), var(--bg-bottom));
+}
+
+.app-shell {
+  width: min(460px, 92vw);
+  margin: 40px auto;
+  position: relative;
+}
+
+.window-panel {
+  background: var(--panel);
+  border-radius: 20px;
+  padding: 24px 28px 22px;
+  position: relative;
+  z-index: 2;
+}
+
+.panel-shadow {
+  position: absolute;
+  left: 24px;
+  right: 24px;
+  bottom: -10px;
+  height: 26px;
+  border-radius: 14px;
+  background: rgba(102, 96, 184, 0.35);
+  filter: blur(2px);
+  z-index: 1;
+}
+
+.window-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.window-header h1 {
+  margin: 0;
+  font-size: 40px;
+  line-height: 1.15;
+  font-weight: 800;
+  letter-spacing: 0.5px;
+}
+
+.window-controls {
+  display: flex;
+  gap: 16px;
+  font-size: 20px;
+  color: #585b68;
+}
+
+.mode-label {
+  margin: 34px 0 18px;
+  text-align: center;
+  font-size: 40px;
+  color: #585b68;
+}
+
+.ring-section {
+  display: flex;
+  justify-content: center;
+}
+
+.progress-ring {
+  width: 200px;
+  height: 200px;
+  border-radius: 50%;
+  background: conic-gradient(var(--ring-fill) calc(var(--progress) * 1%), var(--ring-base) 0);
+  display: grid;
+  place-items: center;
+}
+
+.progress-inner {
+  width: 150px;
+  height: 150px;
+  border-radius: 50%;
+  background: var(--panel);
+  display: grid;
+  place-items: center;
+}
+
+#timer-display {
+  margin: 0;
+  font-size: 58px;
+  font-weight: 800;
+  letter-spacing: 1px;
+}
+
+.actions {
+  margin-top: 30px;
+  display: flex;
+  justify-content: center;
+  gap: 14px;
+}
+
+.btn {
+  min-width: 104px;
+  border-radius: 999px;
+  padding: 12px 20px;
+  font-size: 36px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.btn-primary {
+  border: none;
+  color: #fff;
+  background: linear-gradient(150deg, #7a7bdc, #5b55b7);
+}
+
+.btn-outline {
+  border: 2px solid var(--ring-fill);
+  color: var(--ring-fill);
+  background: transparent;
+}
+
+.today-card {
+  margin-top: 30px;
+  background: var(--card);
+  border-radius: 16px;
+  padding: 20px 20px 14px;
+}
+
+.today-card h2 {
+  margin: 0;
+  font-size: 34px;
+  font-weight: 700;
+}
+
+.stats-row {
+  margin-top: 16px;
+  display: flex;
+  justify-content: space-around;
+  text-align: center;
+}
+
+.stat-value {
+  margin: 0;
+  color: var(--ring-fill);
+  font-size: 48px;
+  font-weight: 700;
+}
+
+.stat-label {
+  margin: 2px 0 0;
+  font-size: 27px;
+  color: #565b6a;
+}
+
+@media (max-width: 600px) {
+  .window-header h1 {
+    font-size: 30px;
+  }
+
+  .mode-label {
+    font-size: 30px;
+  }
+
+  #timer-display {
+    font-size: 48px;
+  }
+
+  .btn {
+    font-size: 28px;
+  }
+
+  .today-card h2 {
+    font-size: 28px;
+  }
+
+  .stat-value {
+    font-size: 38px;
+  }
+
+  .stat-label {
+    font-size: 22px;
+  }
+}
